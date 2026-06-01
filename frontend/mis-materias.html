@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Universidad | Mis Materias</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni</h1>
+        </div>
+        <div class="user-info">
+            <span id="nombre-usuario">Cargando...</span>
+            <div class="avatar">?</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li><a href="index.html"><i class="icon-dashboard"></i> Dashboard</a></li>
+                    <li class="active"><a href="mis-materias.html"><i class="icon-materias"></i> Mis Materias</a></li>
+                    <li><a href="perfil.html"><i class="icon-perfil"></i> Perfil</a></li>
+                    <li><a href="#" id="logout-button-materias"><i class="icon-logout"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+
+
+            <section class="dashboard-section">
+
+                <section class="dashboard-section">
+                    <h2>Mi Kardex Académico</h2>
+                    <p>Aquí se listan todas tus materias y calificaciónes finales.
+                    </p>
+                </section>
+
+                <section class="dashboard-section">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Semestre</th>
+                                <th>Nombre de la Materia</th>
+                                <th style="width: 30%;">Profesor Asignado</th>
+                                <th style="width: 15%; text-align: center;">Calificación Final</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materias-tbody">
+                            <tr>
+                                <td colspan="4" style="text-align:center;">Cargando kardex...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+        </main>
+    </div>
+
+    <script src="js/mis-materias.js" defer></script>
+</body>
+
+</html>

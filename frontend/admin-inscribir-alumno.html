@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Uni | Inscribir Alumno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos para la lista de materias */
+        .materias-list {
+            list-style-type: none;
+            padding: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .materias-list li {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .materias-list li:last-child {
+            border-bottom: none;
+        }
+
+        .materias-list input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Admin</h1>
+        </div>
+        <div class="user-info">
+            <span id="nombre-usuario">Admin</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="admin-dashboard.html"> Dashboard Admin</a></li>
+                    <li><a href="admin-registrar-alumno.html"> Registrar Alumno</a></li>
+                    <li><a href="admin-ver-alumnos.html"> Ver Alumnos</a></li>
+                    <li><a href="admin-ver-profesores.html"> Ver Profesores</a></li>
+                    <li><a href="admin-inscribir-alumno.html">Inscribir Alumno</a></li>
+                    <li><a href="admin-ver-logs.html"> Ver Logs de Auditoría</a></li>
+                    <li><a href="#" id="logout-button-admin"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section class="dashboard-section">
+                <h2>Inscribir Alumno a Materias</h2>
+                <p>Busca un alumno y selecciona las materias para inscribirlo en el kardex.</p>
+            </section>
+
+            <section class="dashboard-section">
+                <h4>1. Buscar Alumno</h4>
+                <form id="buscar-alumno-form" class="styled-form" style="max-width: 500px;">
+                    <div class="input-group">
+                        <label for="matricula">Matrícula del Alumno</label>
+                        <input type="text" id="matricula" name="matricula" required>
+                    </div>
+                    <button type="submit" class="submit-button">Buscar Alumno</button>
+                    <p id="alumno-feedback" class="feedback-text"></p>
+                </form>
+            </section>
+
+            <section id="inscripcion-section" class="dashboard-section" style="display: none;">
+                <h4 id="alumno-encontrado-nombre"></h4>
+                <p id="alumno-encontrado-info"></p>
+
+                <form id="inscribir-form" class="styled-form">
+                    <input type="hidden" id="matricula-hidden">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="cve_dependencia">Dependencia (Facultad)</label>
+                            <select id="cve_dependencia" name="cve_dependencia" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Facultad de Contaduría y Administración</option>
+                                <option value="2">Facultad de Ingeniería</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="cve_carrera">Carrera</label>
+                            <select id="cve_carrera" name="cve_carrera" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Lic. en Ing. en Desarrollo y Tec. de Software</option>
+                                <option value="2">Lic. en Administración</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="semestre">Semestre</label>
+                            <input type="number" id="semestre" name="semestre" min="1" max="12" value="8" required>
+                        </div>
+                    </div>
+
+                    <button type="button" id="cargar-materias-btn" class="submit-button"
+                        style="background-color: #0078ff;">Cargar Materias</button>
+
+                    <div id="materias-container" style="display: none; margin-top: 20px;">
+                        <h4>Materias Disponibles para Inscribir</h4>
+                        <ul id="materias-list" class="materias-list">
+                        </ul>
+                        <button type="submit" class="submit-button" style="margin-top: 20px;">Inscribir Alumno</button>
+                    </div>
+                    <p id="inscripcion-feedback" class="feedback-text"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/admin-inscribir-alumno.js" defer></script>
+</body>
+
+</html>

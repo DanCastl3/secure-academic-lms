@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Universidad | Dashboard del Alumno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni</h1>
+        </div>
+        <div class="user-info">
+            <span id="nombre-usuario">Cargando...</span>
+            <div class="avatar">?</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="index.html"><i class="icon-dashboard"></i> Dashboard</a></li>
+                    <li><a href="mis-materias.html"><i class="icon-calificaciones"></i> Kardex</a></li>
+                    <li><a href="perfil.html"><i class="icon-perfil"></i> Perfil</a></li>
+                    <li><a href="#" id="logout-button-index"><i class="icon-logout"></i> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content-area">
+
+            <section class="dashboard-section welcome-banner">
+                <h2>Bienvenido/a, <span id="welcome-username">Usuario</span></h2>
+                <p>Matrícula: <span id="matricula-perfil">...</span> | Carrera: <span
+                        id="carrera-perfil">Cargando...</span></p>
+            </section>
+
+            <section class="dashboard-section summary-cards">
+                
+                <div class="card card-pending">
+                    <h3>Tareas Pendientes</h3>
+                    <p id="count-pendientes" class="big-number">?</p>
+                </div>
+                
+                <div class="card card-average">
+                    <h3>Promedio General</h3>
+                    <p id="promedio-general" class="big-number">?</p>
+                </div>
+                <div class="card card-credits">
+                    <h3>Créditos Acumulados</h3>
+                    <p id="creditos-acumulados" class="big-number">?</p>
+                </div>
+            </section>
+
+            <section class="dashboard-section task-list">
+                <h3>Tareas Asignadas Recientemente</h3>
+                <ul id="lista-tareas" class="task-items-list">
+                    </ul>
+                <div class="view-all-link">
+                    </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

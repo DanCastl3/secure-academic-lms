@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Universidad | Calificar Kardex</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .calificacion-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .btn-guardar-calif {
+            padding: 5px 10px;
+            font-size: 0.9em;
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+
+        .btn-guardar-calif:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Profesor</h1>
+        </div>
+        <div class="user-info">
+            <span id="nombre-usuario">Profesor...</span>
+            <div class="avatar">P</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="profesor-dashboard.html"> Mis Grupos</a></li>
+                    <li><a href="profesor-crear-tarea.html"> Crear Tarea</a></li>
+                    <li><a href="profesor-ver-tareas.html"> Ver Tareas</a></li>
+                    <li><a href="profesor-perfil.html"> Mi Perfil</a></li>
+                    <li><a href="#" id="logout-button-calificar"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section class="dashboard-section">
+                <h2>Calificación Final del Kardex</h2>
+                <h3 id="materia-nombre" style="color: #555;">Cargando...</h3>
+                <p>Aquí puedes asignar la calificación final del semestre para cada alumno inscrito en este grupo.</p>
+                <p style="margin-top: 10px;">
+                    <a href="profesor-dashboard.html" class="action-btn" style="text-decoration: none;">&larr; Volver a
+                        Mis Grupos</a>
+                </p>
+            </section>
+
+            <section class="dashboard-section">
+                <h3>Lista de Alumnos</h3>
+                <p id="global-feedback" class="feedback-text"></p>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nombre del Alumno</th>
+                            <th style="width: 20%;">Calificación Final (0-100)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alumnos-tbody">
+                        <tr>
+                            <td colspan="3" style="text-align: center;">Cargando lista de alumnos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="js/profesor-calificar.js" defer></script>
+</body>
+
+</html>

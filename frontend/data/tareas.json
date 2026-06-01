@@ -1,0 +1,23 @@
+[
+  {
+    "id_tarea": 1,
+    "titulo": "Resumen de Cómputo Distribuido",
+    "materia": "Cómputo Distribuido",
+    "fecha_limite": "2025-10-25T23:59:00",
+    "estado": "Pendiente"
+  },
+  {
+    "id_tarea": 2,
+    "titulo": "Práctica 1 de FTK Imager",
+    "materia": "Cómputo Forense",
+    "fecha_limite": "2025-10-22T23:59:00",
+    "estado": "Entregado"
+  },
+  {
+    "id_tarea": 3,
+    "titulo": "Ensayo de Administración de SO",
+    "materia": "Administración de Sistemas Operativos",
+    "fecha_limite": "2025-10-28T23:59:00",
+    "estado": "Pendiente"
+  }
+]

@@ -1,0 +1,9 @@
+backend/
+
+├── uploads/
+│   └── .gitkeep
+│
+├── .env
+├── .env.example
+├── .gitignore
+└── server.js

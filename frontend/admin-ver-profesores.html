@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Uni | Ver Profesores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Admin</h1>
+        </div>
+        <div class="user-info"><span id="nombre-usuario">Admin</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="admin-dashboard.html"> Dashboard Admin</a></li>
+                    <li><a href="admin-registrar-alumno.html"> Registrar Alumno</a></li>
+                    <li><a href="admin-ver-alumnos.html"> Ver Alumnos</a></li>
+                    <li><a href="admin-ver-profesores.html"> Ver Profesores</a></li>
+                    <li><a href="admin-inscribir-alumno.html">Inscribir Alumno</a></li>
+                    <li><a href="admin-ver-logs.html"> Ver Logs de Auditoría</a></li>
+                    <li><a href="#" id="logout-button-admin"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section class="dashboard-section welcome-banner">
+                <h2>Lista de Profesores Registrados</h2>
+                <p>Consulta la información de los profesores en el sistema.</p>
+            </section>
+            <section class="dashboard-section">
+                <h3>Profesores</h3>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Clave</th>
+                            <th>Nombre Completo</th>
+                            <th>Email</th>
+                            <th>Dependencia</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profesores-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Cargando profesores...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="js/admin-ver-profesores.js" defer></script>
+</body>
+
+</html>

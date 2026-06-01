@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Uni | Editar Profesor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Admin</h1>
+        </div>
+        <div class="user-info"><span id="nombre-usuario">Admin</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="admin-dashboard.html"> Dashboard Admin</a></li>
+                    <li><a href="admin-registrar-alumno.html"> Registrar Alumno</a></li>
+                    <li><a href="admin-ver-alumnos.html"> Ver Alumnos</a></li>
+                    <li><a href="admin-ver-profesores.html"> Ver Profesores</a></li>
+                    <li><a href="admin-inscribir-alumno.html">Inscribir Alumno</a></li>
+                    <li><a href="admin-ver-logs.html"> Ver Logs de Auditoría</a></li>
+                    <li><a href="#" id="logout-button-admin"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section class="dashboard-section">
+                <h2>Editar Información del Profesor</h2>
+                <form id="editar-profesor-form" class="styled-form">
+                    <input type="hidden" id="cve_profesor" name="cve_profesor">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="cve_profesor_display">Clave Profesor (No editable)</label>
+                            <input type="text" id="cve_profesor_display" readonly style="background-color: #e9ecef;">
+                        </div>
+                        <div class="input-group">
+                            <label for="nombre">Nombre*</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="ape_pat">Apellido Paterno*</label>
+                            <input type="text" id="ape_pat" name="ape_pat" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="ape_mat">Apellido Materno</label>
+                            <input type="text" id="ape_mat" name="ape_mat">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email">Email* (será el usuario)</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="cve_dependencia">Dependencia*</label>
+                            <select id="cve_dependencia" name="cve_dependencia" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Facultad de Contaduría y Administración</option>
+                                <option value="2">Facultad de Ingeniería</option>
+                                <option value="3">Facultad de Ciencias Sociales</option>
+                                <option value="4">Centro de Idiomas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-button">Guardar Cambios</button>
+                    <p id="feedback-message" class="feedback-text"></p>
+                    <a href="admin-ver-profesores.html" style="display: block; margin-top: 1rem;">Volver a la lista</a>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="js/admin-editar-profesor.js" defer></script>
+
+</body>
+
+</html>

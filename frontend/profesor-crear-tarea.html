@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Universidad | Crear Tarea</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Profesor</h1>
+        </div>
+        <div class="user-info">
+            <span id="nombre-usuario">Profesor...</span>
+            <div class="avatar">P</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li><a href="profesor-dashboard.html"> Mis Grupos</a></li>
+                    <li><a href="profesor-crear-tarea.html"> Crear Tarea</a></li>
+                    <li><a href="profesor-ver-tareas.html"> Ver Tareas</a></li>
+                    <li><a href="profesor-perfil.html"> Mi Perfil</a></li>
+                    <li><a href="#" id="logout-button-tarea"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content-area">
+            <section class="dashboard-section">
+                <h2>Crear Nueva Tarea</h2>
+                <p>Completa el formulario para asignar una nueva tarea a uno de tus grupos.</p>
+            </section>
+
+            <section class="dashboard-section">
+                <form id="crear-tarea-form" class="styled-form" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="tarea-grupo-select">Grupo*</label>
+                            <select id="tarea-grupo-select" name="cve_grupo" required>
+                                <option value="">Cargando grupos...</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="titulo">Título de la Tarea*</label>
+                            <input type="text" id="titulo" name="titulo" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="fecha_limite">Fecha Límite*</label>
+                            <input type="datetime-local" id="fecha_limite" name="fecha_limite" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="archivoTarea">Adjuntar Archivo (PDF, DOCX, PNG, JPG)</label>
+                            <input type="file" id="archivoTarea" name="archivoTarea">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">Crear Tarea</button>
+                    <p id="tarea-feedback" class="feedback-text"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="js/profesor-crear-tarea.js" defer></script>
+</body>
+
+</html>

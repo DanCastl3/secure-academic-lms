@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Uni | Registrar Alumno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        #password-requirements {
+            display: none;
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            margin-top: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #password-requirements p {
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        #password-requirements ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        #password-requirements li {
+            position: relative;
+            padding-left: 22px;
+            color: #D9534F;
+            transition: color 0.3s ease;
+        }
+
+        #password-requirements li::before {
+            content: '❌';
+            position: absolute;
+            left: 0;
+            transition: content 0.3s ease;
+        }
+
+        #password-requirements li.valid {
+            color: #5CB85C;
+        }
+
+        #password-requirements li.valid::before {
+            content: '✅';
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Admin</h1>
+        </div>
+        <div class="user-info"><span id="nombre-usuario">Admin</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="admin-dashboard.html"> Dashboard Admin</a></li>
+                    <li><a href="admin-registrar-alumno.html"> Registrar Alumno</a></li>
+                    <li><a href="admin-ver-alumnos.html"> Ver Alumnos</a></li>
+                    <li><a href="admin-ver-profesores.html"> Ver Profesores</a></li>
+                    <li><a href="admin-inscribir-alumno.html">Inscribir Alumno</a></li>
+                    <li><a href="admin-ver-logs.html"> Ver Logs de Auditoría</a></li>
+                    <li><a href="#" id="logout-button-admin"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content-area">
+            <section class="dashboard-section">
+                <h2>Registrar Nuevo Alumno</h2>
+                <form id="registrar-alumno-form" class="styled-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="matricula">Matrícula*</label>
+                            <input type="text" id="matricula" name="matricula" required readonly
+                                style="background-color: #e9ecef; color: #555;">
+                        </div>
+                        <div class="input-group">
+                            <label for="nombres">Nombres*</label>
+                            <input type="text" id="nombres" name="nombres" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="ape_pat">Apellido Paterno*</label>
+                            <input type="text" id="ape_pat" name="ape_pat" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="ape_mat">Apellido Materno</label>
+                            <input type="text" id="ape_mat" name="ape_mat">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email">Email* (será el usuario)</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Contraseña*</label>
+                            <input type="password" id="password" name="password" required>
+                            <i class="fas fa-eye password-toggle-icon" id="togglePassword"></i>
+
+                            <div id="password-requirements">
+                                <p>La contraseña debe contener:</p>
+                                <ul style="margin:0;padding-left:20px;line-height:1.6;">
+                                    <li id="req-length">Mínimo 8 caracteres</li>
+                                    <li id="req-lower">Una letra minúscula</li>
+                                    <li id="req-upper">Una letra mayúscula</li>
+                                    <li id="req-number">Un número</li>
+                                    <li id="req-symbol">Un símbolo (ej. !@#$%)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="cve_carrera">Carrera*</label>
+                            <select id="cve_carrera" name="cve_carrera" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Lic. en Ing. en Desarrollo y Tec. de Software</option>
+                                <option value="2">Lic. en Administración</option>
+                                <option value="3">Lic. en Contaduría Pública</option>
+                                <option value="4">Lic. en Turismo</option>
+                                <option value="5">Lic. en Derecho</option>
+                                <option value="6">Lic. en Psicología</option>
+                                <option value="7">Lic. en Arquitectura</option>
+                                <option value="8">Lic. en Economía</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="id_dependencia">Dependencia*</label>
+                            <select id="id_dependencia" name="id_dependencia" required>
+                                <option value="">Seleccione...</option>
+                                <option value="1">Facultad de Contaduría y Administración</option>
+                                <option value="2">Facultad de Ingeniería</option>
+                                <option value="3">Facultad de Ciencias Sociales</option>
+                                <option value="4">Centro de Idiomas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="direccion">Dirección</label>
+                            <input type="text" id="direccion" name="direccion">
+                        </div>
+                        <div class="input-group">
+                            <label for="colonia">Colonia</label>
+                            <input type="text" id="colonia" name="colonia">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="municipio">Municipio</label>
+                            <input type="text" id="municipio" name="municipio">
+                        </div>
+                        <div class="input-group">
+                            <label for="estado">Estado</label>
+                            <input type="text" id="estado" name="estado">
+                        </div>
+                        <div class="input-group">
+                            <label for="fec_nacimiento">Fecha de Nacimiento</label>
+                            <input type="date" id="fec_nacimiento" name="fec_nacimiento">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="curp">CURP</label>
+                            <input type="text" id="curp" name="curp">
+                        </div>
+                        <div class="input-group">
+                            <label for="genero">Género</label>
+                            <select id="genero" name="genero">
+                                <option value="O">Otro</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        <div class="input-group">
+                            <label for="celular">Celular</label>
+                            <input type="tel" id="celular" name="celular">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">Registrar Alumno</button>
+                    <p id="feedback-message" class="feedback-text"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="js/admin-registrar-alumno.js" defer></script>
+</body>
+
+</html>

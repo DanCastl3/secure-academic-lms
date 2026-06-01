@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Uni | Detalle de Alumno</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <h1>LMS Uni - Admin</h1>
+        </div>
+        <div class="user-info"><span id="nombre-usuario">Admin</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <ul class="main-menu">
+                    <li class="active"><a href="admin-dashboard.html"> Dashboard Admin</a></li>
+                    <li><a href="admin-registrar-alumno.html"> Registrar Alumno</a></li>
+                    <li><a href="admin-ver-alumnos.html"> Ver Alumnos</a></li>
+                    <li><a href="admin-ver-profesores.html"> Ver Profesores</a></li>
+                    <li><a href="admin-inscribir-alumno.html">Inscribir Alumno</a></li>
+                    <li><a href="admin-ver-logs.html"> Ver Logs de Auditoría</a></li>
+                    <li><a href="#" id="logout-button-admin"> Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section class="dashboard-section welcome-banner">
+                <h2>Detalles del Alumno: <span id="alumno-nombre-completo">Cargando...</span></h2>
+                <p>Matrícula: <span id="alumno-matricula">...</span> | <a href="admin-ver-alumnos.html">Volver a la
+                        Lista</a></p>
+            </section>
+
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="info">Información Personal</button>
+                    <button class="tab-button" data-tab="kardex">Kardex Académico</button>
+                </div>
+
+                <div id="info" class="tab-content active">
+                    <section class="dashboard-section info-grid">
+                        <h3>Datos Personales y Académicos</h3>
+                        <div class="info-item"><strong>Email:</strong> <span id="detail-email"></span></div>
+                        <div class="info-item"><strong>Carrera:</strong> <span id="detail-carrera"></span></div>
+                        <div class="info-item"><strong>Dependencia:</strong> <span id="detail-dependencia"></span></div>
+                        <div class="info-item"><strong>CURP:</strong> <span id="detail-curp"></span></div>
+                        <div class="info-item"><strong>Género:</strong> <span id="detail-genero"></span></div>
+                        <div class="info-item"><strong>Fecha Nacimiento:</strong> <span
+                                id="detail-fec-nacimiento"></span></div>
+                    </section>
+                    <section class="dashboard-section info-grid">
+                        <h3>Dirección y Contacto</h3>
+                        <div class="info-item"><strong>Teléfono:</strong> <span id="detail-telefono"></span></div>
+                        <div class="info-item"><strong>Celular:</strong> <span id="detail-celular"></span></div>
+                        <div class="info-item"><strong>Dirección Completa:</strong> <span id="detail-direccion"></span>
+                        </div>
+                        <div class="info-item"><strong>Localidad:</strong> <span id="detail-localidad"></span></div>
+                    </section>
+                    <section class="dashboard-section action-area">
+                        <button id="edit-button-redirect" class="action-button-large">Editar Información</button>
+                    </section>
+                </div>
+
+                <div id="kardex" class="tab-content">
+                    <section class="dashboard-section">
+                        <h3>Historial de Calificaciones</h3>
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Semestre</th>
+                                    <th>Materia</th>
+                                    <th>Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kardex-detail-body">
+                                <tr>
+                                    <td colspan="3" style="text-align: center;">Cargando Kardex...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/admin-ver-alumno-detalle.js" defer></script>
+</body>
+
+</html>
